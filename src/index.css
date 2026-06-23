@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Chelsea+Market&display=swap');
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.wrap {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar-menu {
+  width: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+  background-color: rgb(26, 26, 26);
+  border-right: 2px solid orangered;
+}
+
+.main {
+  flex: 1;
+  background-color: black;
+  color: orangered;
+  padding: 40px 30px 0 30px;
+  height: 100vh;
+
+}
+
+.sidebar-btn {
+  padding: 10px 40px;
+  border: 2px solid orangered;
+  border-radius: 30px;
+  text-decoration: none;
+  color: orangered;
+  font-size: 20px;
+  transition: 0.6s;
+}
+
+.ai {
+  display: inline-block;
+  color: gold;
+  animation: infinite ai 3s ease-in-out;
+}
+
+@keyframes ai {
+  0% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(15px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.gpt_img {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.gpt_img h1 {
+  font-family: "Chelsea Market", system-ui;
+  font-size: 40px;
+}
+
+.gpt_img img {
+  border-radius: 20px;
+  width: 230px;
+  height: 230px;
+  border: 2px solid orangered;
+  object-fit: cover;
+}
+
+.gpt_desc {
+  margin-top: 20px;
+  border-top: 1px solid orangered;
+  padding-top: 10px;
+}
+
+.gpt_desc h1 {
+  font-family: "Chelsea Market", system-ui;
+  font-size: 30px;
+  margin-bottom: 40px;
+}
+
+.gpt_desc p {
+  width: 100%;
+  height: 100%;
+  border: 2px solid orangered;
+  padding: 10px;
+  border-radius: 20px;
+  font-size: 20px;
+}
+
+.sidebar-btn.active {
+  transition: 0.6s;
+  transform: translateX(30px);
+  background-color: orangered;
+  color: black;
+  border: 2px solid gold;
+}
+
+.sidebar-btn:hover:not(.active) {
+  transition: 0.6s;
+  transform: translateX(10px);
+  background-color: rgba(255, 69, 0, 0.1);
+  /* Orangred shaffof foni */
+}
+
+@media (max-width: 768px) {
+  .wrap {
+    flex-direction: column;
+    /* Sidebar tepaga, kontent pastga tushadi */
+    height: auto;
+  }
+
+  .sidebar-menu {
+    width: 100%;
+    /* To'liq ekran kengligida */
+    height: auto;
+    flex-direction: row;
+    /* Tugmalar yonma-yon turadi */
+    flex-wrap: wrap;
+    /* Tugmalar sig'masa pastki qatorga tushadi */
+    padding: 15px;
+    gap: 10px;
+    border-right: none;
+    border-bottom: 2px solid orangered;
+    /* Yon chiziq endi pastki chiziqqa aylanadi */
+  }
+
+  .sidebar-btn {
+    padding: 8px 15px;
+    /* Tugmalar telefonda ixchamroq bo'ladi */
+    font-size: 16px;
+  }
+
+  /* Mobil versiyada faol tugma o'ngga emas, pastga qarab animatsiya bo'ladi */
+  .sidebar-btn.active {
+    transform: translateY(5px);
+  }
+
+  .sidebar-btn:hover:not(.active) {
+    transform: translateY(2px);
+  }
+
+  .main {
+    padding: 20px 15px;
+    height: 100vh;
+  }
+
+  .gpt_img {
+    flex-direction: column;
+    /* Rasm va yozuvlar ustma-ust tushadi */
+    /* text-align: center; */
+  }
+
+  .gpt_img img {
+    width: 180px;
+    /* Rasm o'lchami kichrayadi */
+    height: 180px;
+  }
+
+  .gpt_img h1 {
+    font-size: 21px;
+    /* Sarlavhalar ixchamroq bo'ladi */
+  }
+
+  .gpt_desc h1 {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+
+  .gpt_desc p {
+    font-size: 16px;
+    /* Matn o'qishga qulay hajmga keladi */
+  }
+}
